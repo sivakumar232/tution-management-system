@@ -16,9 +16,7 @@ export const STUDENT_SCHEMA_EXAMPLE = {
   // ─── Personal Details ───────────────────────────────────────────────────────
   personal: {
     name:         'Arjun Kumar',
-    dateOfBirth:  '2010-05-14',           // ISO date string
     gender:       'male',                 // 'male' | 'female' | 'other'
-    bloodGroup:   'B+',
   },
 
   // ─── Academic Details ───────────────────────────────────────────────────────
@@ -26,31 +24,23 @@ export const STUDENT_SCHEMA_EXAMPLE = {
     grade:       10,                      // number 1–10
     section:     'A',
     schoolName:  'Sri Vidya Matric School',
-    subjects:    ['Mathematics', 'Physics', 'Chemistry'],
   },
 
-  // ─── Contact ─────────────────────────────────────────────────────────────────
-  contact: {
-    address:  '12, Anna Nagar, Chennai',
-    city:     'Chennai',
-    pincode:  '600040',
-  },
-
-  // ─── Parent / Guardian Details ───────────────────────────────────────────────
+  // ─── Parent / Guardian Contact ───────────────────────────────────────────────
   parent: {
-    fatherName:       'Ramesh Kumar',
-    fatherPhone:      '9876543210',        // 10-digit, no +91
-    fatherWhatsapp:   '9876543210',
-    motherName:       'Priya Kumar',
-    motherPhone:      '9123456789',
-    motherWhatsapp:   '9123456789',
-    emergencyContact: '9876543210',
+    contacts: [
+      {
+        phone: '9876543210',           // Parent's phone number
+        whatsapp: '9876543210',        // WhatsApp number (can be same or different)
+        sameAsPhone: true,             // Whether WhatsApp is same as phone
+      },
+    ],
+    address: '12, Anna Nagar, Chennai',  // Address
   },
 
   // ─── Fee Configuration ───────────────────────────────────────────────────────
   fees: {
     monthlyAmount: 1500,                  // INR, per month
-    concession:    0,                     // INR reduction from monthly amount
 
     // One entry per month the student is enrolled
     paymentHistory: [
@@ -74,36 +64,22 @@ export const STUDENT_SCHEMA_EXAMPLE = {
 export const createEmptyStudent = () => ({
   id:            null,
   admissionDate: new Date().toISOString().split('T')[0],
-  status:        'active',
+  status:        'active', // Default to active
   personal: {
     name:        '',
-    dateOfBirth: '',
     gender:      '',
-    bloodGroup:  '',
   },
   academic: {
     grade:      '',
     section:    '',
     schoolName: '',
-    subjects:   [],
-  },
-  contact: {
-    address: '',
-    city:    '',
-    pincode: '',
   },
   parent: {
-    fatherName:       '',
-    fatherPhone:      '',
-    fatherWhatsapp:   '',
-    motherName:       '',
-    motherPhone:      '',
-    motherWhatsapp:   '',
-    emergencyContact: '',
+    contacts: [],
+    address: '',
   },
   fees: {
     monthlyAmount:  0,
-    concession:     0,
     paymentHistory: [],
   },
 });

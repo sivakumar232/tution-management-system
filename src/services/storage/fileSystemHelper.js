@@ -22,11 +22,16 @@ export const ensureDataDirectory = async () => {
  * Returns the parsed object, or `fallback` if the file does not exist.
  */
 export const readJSON = async (filename, fallback = {}) => {
-  const path = BASE_DIR + filename;
-  const info = await FileSystem.getInfoAsync(path);
-  if (!info.exists) return fallback;
-  const raw = await FileSystem.readAsStringAsync(path);
-  return JSON.parse(raw);
+  try {
+    const path = BASE_DIR + filename;
+    const info = await FileSystem.getInfoAsync(path);
+    if (!info.exists) return fallback;
+    const raw = await FileSystem.readAsStringAsync(path);
+    return JSON.parse(raw);
+  } catch (error) {
+    console.error(`Error reading ${filename}:`, error);
+    return fallback;
+  }
 };
 
 /**
@@ -34,6 +39,11 @@ export const readJSON = async (filename, fallback = {}) => {
  * The file is created if it does not exist; overwritten otherwise.
  */
 export const writeJSON = async (filename, data) => {
-  const path = BASE_DIR + filename;
-  await FileSystem.writeAsStringAsync(path, JSON.stringify(data, null, 2));
+  try {
+    const path = BASE_DIR + filename;
+    await FileSystem.writeAsStringAsync(path, JSON.stringify(data, null, 2));
+  } catch (error) {
+    console.error(`Error writing ${filename}:`, error);
+    throw new Error(`Failed to save data: ${error.message}`);
+  }
 };

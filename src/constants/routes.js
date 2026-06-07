@@ -2,6 +2,7 @@ export const ROUTES = {
   // Drawer screens
   HOME:            'Home',
   STUDENTS:        'Students',
+  SCHOOLS:         'Schools',
   FEE_MANAGEMENT:  'FeeManagement',
   REPORTS:         'Reports',
 
@@ -9,4 +10,7 @@ export const ROUTES = {
   CLASS_DETAIL:    'ClassDetail',
   STUDENT_DETAIL:  'StudentDetail',
   ADD_STUDENT:     'AddStudent',
+
+  // Schools
+  ADD_SCHOOL:      'AddSchool',
 };
